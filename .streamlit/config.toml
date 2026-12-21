@@ -1,0 +1,12 @@
+[theme]
+base = "dark"
+primaryColor = "#38bdf8"
+backgroundColor = "#0b0f14"
+secondaryBackgroundColor = "#111827"
+textColor = "#f1f5f9"
+font = "sans serif"
+
+[server]
+# Prevent Streamlit's optional file watcher from importing lazy Transformers modules
+# (which can trigger unrelated torchvision errors on some Windows environments).
+fileWatcherType = "none"

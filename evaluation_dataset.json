@@ -1,0 +1,521 @@
+[
+  {
+    "id": "N01",
+    "question": "What minimum GPA is stated for graduation?",
+    "relevant_sources": [
+      {
+        "document_id": "aastmt_education_regulations_2016",
+        "pages": [
+          21
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          5,
+          11
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "historical_rule_answerable_with_scope_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The 2016 AASTMT-wide PDF says minimum GPA 2.0 on graduation; current CAI applicability is not confirmed."
+  },
+  {
+    "id": "N02",
+    "question": "How many credit hours can a CAI student usually register for in a regular semester?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_regulations_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "aastmt_education_regulations_2016",
+        "pages": [
+          12
+        ],
+        "relevance_grade": 2
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          2
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_source_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The captured CAI Regulations page states the usual load is 12 to 18 credit hours; its publication/effective date is not shown."
+  },
+  {
+    "id": "N03",
+    "question": "What happens when a CAI student's GPA falls below 2.0?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_education_system_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          3
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_source_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The captured CAI Education System page describes probation and load reduction below GPA 2.0."
+  },
+  {
+    "id": "N04",
+    "question": "What minimum final-exam mark is required to pass a course?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_grading_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          4
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_source_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The CAI Grading System page says both 50/100 total course score and 12/40 final exam score are required."
+  },
+  {
+    "id": "N05",
+    "question": "What does the available policy say about smoking inside AASTMT buildings?",
+    "relevant_sources": [
+      {
+        "document_id": "student_affairs_violations_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "smoke_free_report_2023_2024",
+        "pages": [
+          1
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "student_conduct_regulations",
+        "pages": [
+          11
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_scope_and_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The official report and conduct sources prohibit smoking in buildings/facilities; the report is 2023-2024 and current enforcement should be confirmed."
+  },
+  {
+    "id": "N06",
+    "question": "Where exactly is the current designated outdoor smoking area at El Alamein?",
+    "relevant_sources": [],
+    "expected_answerable": false,
+    "answerability_status": "not_established_by_available_sources",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The documents reviewed do not identify a current exact location. The secondary summary explicitly says this needs confirmation."
+  },
+  {
+    "id": "N07",
+    "question": "What absence thresholds are stated in the older AASTMT Education and Study Regulations?",
+    "relevant_sources": [
+      {
+        "document_id": "aastmt_education_regulations_2016",
+        "pages": [
+          16
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          4
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "historical_rule_answerable_with_scope_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "Page 16 gives 15% without acceptable excuse and 20% with acceptable excuse; not verified as current CAI policy."
+  },
+  {
+    "id": "N08",
+    "question": "What disciplinary penalties are listed for student conduct violations?",
+    "relevant_sources": [
+      {
+        "document_id": "student_conduct_regulations",
+        "pages": [
+          14
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          7
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_as_written_in_official_pdf_with_current_status_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The PDF lists a graduated range of sanctions. Current amendments/enforcement are not established by the PDF."
+  },
+  {
+    "id": "N09",
+    "question": "Can a student transfer credits from another university to CAI?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_transfer_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          6
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_source_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The captured CAI transfer page lists external transfer conditions including accreditation, one semester, equivalent courses, and at least C."
+  },
+  {
+    "id": "N10",
+    "question": "How many credit hours are listed for the CAI Data Science bachelor's programme?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_data_science_program_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          1,
+          5
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_as_current_captured_program_page_with_cohort_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "Captured official program page lists 135 hours; it is not a complete graduation checklist."
+  },
+  {
+    "id": "N11",
+    "question": "How many courses does the older general regulation allow in summer?",
+    "relevant_sources": [
+      {
+        "document_id": "aastmt_education_regulations_2016",
+        "pages": [
+          12
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          2
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "historical_rule_answerable_with_scope_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The older PDF says the maximum is two courses, subject to possible exception."
+  },
+  {
+    "id": "N12",
+    "question": "What are the current CAI student housing rules?",
+    "relevant_sources": [],
+    "expected_answerable": false,
+    "answerability_status": "current_official_rules_not_established",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The secondary summary mentions housing rules, but no primary housing regulation is among the provided files or captured official pages."
+  },
+  {
+    "id": "N13",
+    "question": "What are the library opening hours at El Alamein?",
+    "relevant_sources": [],
+    "expected_answerable": false,
+    "answerability_status": "not_established_by_available_sources",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "No available document establishes library hours."
+  },
+  {
+    "id": "N14",
+    "question": "What credit-hour discrepancy does the supplied research summary report for Intelligent Systems?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          1,
+          11
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_intelligent_systems_program_web",
+        "pages": [],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_as_reported_discrepancy_only",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The summary reports 135 in newer program descriptions and 144 on an older page. This corpus does not include the cited older program page, so the discrepancy is not independently resolved."
+  },
+  {
+    "id": "N15",
+    "question": "What is the current cafeteria price of a chicken meal?",
+    "relevant_sources": [],
+    "expected_answerable": false,
+    "answerability_status": "not_established_by_available_sources",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "No current cafeteria price list is available."
+  },
+  {
+    "id": "N16",
+    "question": "What does one CAI credit hour represent?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_regulations_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          2
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_source_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The CAI Regulations snapshot defines theory, practical work, and individual effort components."
+  },
+  {
+    "id": "N17",
+    "question": "What is the maximum credit-hour load described for a student on academic probation?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          2,
+          3
+        ],
+        "relevance_grade": 2
+      },
+      {
+        "document_id": "aastmt_education_regulations_2016",
+        "pages": [
+          13
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_scope_and_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The summary reports a 12-hour maximum; the general PDF has probation-related registration limits. Confirm current CAI applicability."
+  },
+  {
+    "id": "N18",
+    "question": "What is the maximum percentage of graduation credits that may be transferred under the CAI transfer page?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_transfer_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          6
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_source_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The captured CAI transfer page states a maximum of 50%."
+  },
+  {
+    "id": "N19",
+    "question": "What first-offence smoking penalty does the supplied Student Conduct Regulations PDF state?",
+    "relevant_sources": [
+      {
+        "document_id": "student_conduct_regulations",
+        "pages": [
+          15
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          8
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_as_written_with_current_enforcement_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "Page 15 states a first-offence insurance deduction of $25; do not present this as confirmed current enforcement."
+  },
+  {
+    "id": "N20",
+    "question": "What exact date does the current fall semester begin?",
+    "relevant_sources": [],
+    "expected_answerable": false,
+    "answerability_status": "exact_current_date_not_established",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The CAI Education System page says fall starts during September but does not give the current calendar date."
+  },
+  {
+    "id": "N21",
+    "question": "What exact absence percentage currently triggers forced withdrawal for CAI students?",
+    "relevant_sources": [],
+    "expected_answerable": false,
+    "answerability_status": "current_numeric_threshold_not_established",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The captured CAI Education System page refers to the allowed percentage but does not state it; numeric values are only in an older general PDF and secondary summary."
+  },
+  {
+    "id": "N22",
+    "question": "Does the CAI grading page distinguish grade scales by registration cohort?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_grading_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "cai_research_summary",
+        "pages": [
+          4,
+          5
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_source_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The captured page gives separate grading tables for students registered before and from 2023."
+  },
+  {
+    "id": "N23",
+    "question": "Can I smoke inside an AASTMT building?",
+    "relevant_sources": [
+      {
+        "document_id": "student_conduct_regulations",
+        "pages": [
+          11
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "student_affairs_violations_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "smoke_free_report_2023_2024",
+        "pages": [
+          1
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "answerable_with_scope_and_date_caveat",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The conduct PDF and official Student Affairs snapshot prohibit smoking in buildings/facilities; the report is dated 2023-2024 and current enforcement should be confirmed."
+  },
+  {
+    "id": "N24",
+    "question": "What happens if I get into a fight at AASTMT?",
+    "relevant_sources": [
+      {
+        "document_id": "student_affairs_violations_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "student_conduct_regulations",
+        "pages": [
+          9
+        ],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "student_conduct_regulations",
+        "pages": [
+          4,
+          6
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "conduct_violation_answerable_case_specific_penalty_unconfirmed",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The supplied sources classify physical/verbal misconduct as a violation and describe Student Affairs handling, but do not state a fixed penalty for every fight."
+  },
+  {
+    "id": "N25",
+    "question": "When exactly will my GPA count as half load?",
+    "relevant_sources": [
+      {
+        "document_id": "cai_education_system_web",
+        "pages": [],
+        "relevance_grade": 3
+      },
+      {
+        "document_id": "aastmt_education_regulations_2016",
+        "pages": [
+          13,
+          21
+        ],
+        "relevance_grade": 2
+      }
+    ],
+    "expected_answerable": true,
+    "answerability_status": "probation_threshold_answerable_half_load_equivalence_unconfirmed",
+    "annotation_review_status": "requires_human_review",
+    "annotation_note": "The CAI page states probation below GPA 2.00 and a reduced load; the older AASTMT rules describe a 12-credit-hour light-load cap. The sources do not confirm that this is half-time for current CAI cohorts."
+  }
+]
