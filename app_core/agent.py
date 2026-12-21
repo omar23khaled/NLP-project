@@ -8,9 +8,9 @@ from collections import Counter
 from typing import Any
 
 from .answer_memory import AnswerMemory
-from .rag import (DEFAULT_GEMINI_MODEL, evidence_signal, generate_grounded_answer,
-                  generate_online_search_answer, get_gemini_client, retrieval_only_answer,
-                  validate_citations)
+from .rag import (DEFAULT_FASTROUTER_MODEL, DEFAULT_GEMINI_MODEL, evidence_signal,
+                  generate_fastrouter_online_search_answer, generate_grounded_answer,
+                  get_gemini_client, retrieval_only_answer, validate_citations)
 from .retrieval import (KnowledgeBase, SearchHit, correct_query_spelling, expand_policy_query,
                         focused_policy_queries, tokenize)
 
@@ -138,6 +138,7 @@ def run_agent(question: str, kb: KnowledgeBase, api_key: str | None = None,
               use_gemini_planner: bool = False,
               use_gemini_generation: bool = False,
               allow_online_fallback: bool = False,
+              fastrouter_api_key: str | None = None,
               use_answer_memory: bool = True,
               answer_memory: AnswerMemory | None = None) -> dict[str, Any]:
     """Plan and execute real retrieval tools, inspect sources, then ground or abstain."""
@@ -148,7 +149,7 @@ def run_agent(question: str, kb: KnowledgeBase, api_key: str | None = None,
         raise ValueError("Please keep questions under 1,200 characters.")
     retrieval_question = correct_query_spelling(question, kb.vocabulary)
     budget = max(1, min(int(max_search_operations), MAX_SEARCH_OPERATIONS))
-    selected_model = model or DEFAULT_GEMINI_MODEL
+    selected_model = model or (DEFAULT_FASTROUTER_MODEL if allow_online_fallback else DEFAULT_GEMINI_MODEL)
     memory = answer_memory or AnswerMemory(kb.storage_dir)
     # Online mode must perform a fresh local search and live online search for each question.
     # Offline mode can reuse only source-validated answers from the project-local SQLite cache.
@@ -285,12 +286,8 @@ def run_agent(question: str, kb: KnowledgeBase, api_key: str | None = None,
                       "evidence_status": evidence_status, "citations": valid_citations,
                       "invalid_citations": invalid_citations, "error": None}
     if online_fallback_attempted:
-        try:
-            web_client = planner_client or get_gemini_client(api_key)
-        except Exception:
-            web_client = None
-        online_result = generate_online_search_answer(
-            question, web_client, selected_model,
+        online_result = generate_fastrouter_online_search_answer(
+            question, api_key=fastrouter_api_key, model=selected_model,
             local_citations=citation_report["valid"] if signal["sufficient"] else [],
         )
         # If online access failed but local RAG has enough validated evidence, preserve a
@@ -313,19 +310,25 @@ def run_agent(question: str, kb: KnowledgeBase, api_key: str | None = None,
     elif online_fallback_used:
         fallback_status = "Online search ran, but returned no source links; local evidence was included when available."
     elif generation.get("online_request_completed"):
-        fallback_status = "Gemini responded, but Google Search returned no grounding links or search queries."
+        fallback_status = "FastRouter answered, but its response did not record a web-search call. Check the source panel."
     elif not allow_online_fallback:
         fallback_status = "Online search is OFF; only local RAG and saved local answers were used."
-    elif generation.get("error") and "GEMINI_API_KEY" in generation["error"]:
-        fallback_status = "Online search was requested but no Gemini API key is configured."
+    elif generation.get("error") and "FASTROUTER_API_KEY" in generation["error"]:
+        fallback_status = "Online search was requested but no FastRouter key is configured."
     elif generation.get("error") and "HTTP 429" in generation["error"]:
-        fallback_status = "Attempted, but Google Search grounding quota is exhausted (HTTP 429)."
+        fallback_status = "Attempted, but FastRouter rate limit or model quota was reached (HTTP 429)."
+    elif generation.get("error") and "HTTP 402" in generation["error"]:
+        fallback_status = "Attempted, but FastRouter reports insufficient credits (HTTP 402)."
     elif generation.get("error") and "HTTP 401" in generation["error"]:
-        fallback_status = "Attempted, but Gemini rejected the API key (HTTP 401)."
+        fallback_status = "Attempted, but FastRouter rejected the API key (HTTP 401)."
     elif generation.get("error") and "HTTP 403" in generation["error"]:
-        fallback_status = "Attempted, but the Gemini project lacks access (HTTP 403)."
+        fallback_status = "Attempted, but FastRouter denied access to the account or model (HTTP 403)."
+    elif generation.get("error") and "HTTP 404" in generation["error"]:
+        fallback_status = "Attempted, but FastRouter did not find the selected model or Chat Completions endpoint (HTTP 404)."
+    elif generation.get("error") and "HTTP 502" in generation["error"]:
+        fallback_status = "Attempted, but FastRouter could not get a valid response from the selected model (HTTP 502)."
     elif generation.get("error"):
-        fallback_status = f"Online search was requested but the Gemini request failed ({generation['error'].split(':', 1)[0]})."
+        fallback_status = f"Online search was requested but the FastRouter request failed ({generation['error'].split(':', 1)[0]})."
     else:
         fallback_status = "Online search did not return a verified answer."
     operational_summary = {
@@ -366,7 +369,7 @@ def run_agent(question: str, kb: KnowledgeBase, api_key: str | None = None,
         local_answer = retrieval_only_answer(retrieval_question, citation_report["valid"], signal)
         memory.store(retrieval_question, local_answer, citation_report["valid"], kb)
     if use_answer_memory and online_fallback_used and not generation.get("error"):
-        # Keep the actual Gemini response as an offline copy only when it cites a
+        # Keep the actual FastRouter response as an offline copy only when it cites a
         # validated local passage or an official AASTMT web page. Online mode still
         # performs a fresh search on the next turn; offline mode can reuse this copy.
         official_web_citations = [

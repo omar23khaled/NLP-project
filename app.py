@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 from app_core.answer_memory import AnswerMemory
 from app_core.agent import run_agent
-from app_core.rag import DEFAULT_GEMINI_MODEL, check_gemini_availability
+from app_core.rag import DEFAULT_FASTROUTER_MODEL, check_fastrouter_availability
 from app_core.retrieval import KnowledgeBase
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -53,6 +53,7 @@ st.markdown("""
     .api-dot-online { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,.65); }
     .api-dot-offline { background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,.45); }
     .api-dot-disabled { background: #94a3b8; }
+    .api-dot-configured { background: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,.45); }
     div[data-testid="stChatMessage"] { background: #141b24; color: #f1f5f9;
         border: 1px solid #303c4b; border-radius: 14px; }
     [data-testid="stCaptionContainer"], .stMarkdown, .stText, p, li { color: #e2e8f0; }
@@ -78,10 +79,10 @@ def load_knowledge_base() -> KnowledgeBase:
 
 
 @st.cache_data(ttl=60, show_spinner=False)
-def cached_gemini_status(model_name: str, credential_fingerprint: str) -> dict[str, Any]:
-    """Check Gemini reachability for at most once per minute without exposing the key."""
+def cached_fastrouter_status(model_name: str, credential_fingerprint: str) -> dict[str, Any]:
+    """Check FastRouter gateway/model availability without exposing or sending the key."""
     del credential_fingerprint  # Used only as a private cache invalidator when the key changes.
-    return check_gemini_availability(os.getenv("GEMINI_API_KEY", "").strip() or None, model_name)
+    return check_fastrouter_availability(os.getenv("FASTROUTER_API_KEY", "").strip() or None, model_name)
 
 
 def _render_sources(result: dict[str, Any]) -> None:
@@ -155,38 +156,38 @@ def _render_message(message: dict[str, Any]) -> None:
             _render_sources(result)
             _render_agent_summary(result)
             if result.get("error"):
-                st.warning(f"Gemini could not complete the request: {result['error']}")
+                st.warning(f"FastRouter could not complete the request: {result['error']}")
 
 
 st.sidebar.markdown("## 🎓 AASTMT Academic AI")
-model = st.sidebar.text_input("Gemini model", value=os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL), help="Uses the model set in .env unless changed here.").strip() or DEFAULT_GEMINI_MODEL
-api_key = os.getenv("GEMINI_API_KEY", "").strip()
-use_gemini_ai = st.sidebar.toggle(
-    "Use Gemini AI (online)",
+model = st.sidebar.text_input("FastRouter model", value=os.getenv("FASTROUTER_MODEL", DEFAULT_FASTROUTER_MODEL), help="Uses FASTROUTER_MODEL from .env unless changed here.").strip() or DEFAULT_FASTROUTER_MODEL
+api_key = os.getenv("FASTROUTER_API_KEY", "").strip()
+use_fastrouter_ai = st.sidebar.toggle(
+    "Use FastRouter AI (online)",
     value=False,
-    help=("OFF: use local RAG and saved, source-checked answers only. ON: search the local documents and the web for every question, "
-          "then answer from the available evidence. The question is sent to Gemini and Google Search."),
+    help=("OFF: use local RAG and saved, source-checked answers only. ON: search local documents and request a live web search for every question, "
+          "then answer from the available evidence through FastRouter."),
 )
-if use_gemini_ai and api_key:
+if use_fastrouter_ai and api_key:
     credential_fingerprint = hashlib.sha256(api_key.encode("utf-8")).hexdigest()
-    gemini_status = cached_gemini_status(model, credential_fingerprint)
-    gemini_ready = bool(gemini_status.get("available"))
-    gemini_dot_class = "api-dot-online" if gemini_ready else "api-dot-offline"
-    gemini_status_text = gemini_status.get("message", "Gemini status is unavailable.")
-elif use_gemini_ai:
-    gemini_ready = False
-    gemini_dot_class = "api-dot-offline"
-    gemini_status_text = "Gemini is offline for this app: add GEMINI_API_KEY to .env. Local RAG remains available."
+    fastrouter_status = cached_fastrouter_status(model, credential_fingerprint)
+    fastrouter_ready = bool(fastrouter_status.get("available"))
+    fastrouter_dot_class = "api-dot-configured" if fastrouter_ready else "api-dot-offline"
+    fastrouter_status_text = fastrouter_status.get("message", "FastRouter status is unavailable.")
+elif use_fastrouter_ai:
+    fastrouter_ready = False
+    fastrouter_dot_class = "api-dot-offline"
+    fastrouter_status_text = "FastRouter is not configured for this app: add a replacement FASTROUTER_API_KEY to .env. Local RAG remains available."
 else:
-    gemini_ready = False
-    gemini_dot_class = "api-dot-disabled"
-    gemini_status_text = "AI is OFF. No Gemini request is made; local RAG remains available."
+    fastrouter_ready = False
+    fastrouter_dot_class = "api-dot-disabled"
+    fastrouter_status_text = "AI is OFF. No FastRouter request is made; local RAG remains available."
 st.sidebar.markdown(
-    f"<div class='status-card'><span class='api-dot {gemini_dot_class}'></span>"
-    f"<b>Gemini status</b><br>{escape(gemini_status_text)}</div>",
+    f"<div class='status-card'><span class='api-dot {fastrouter_dot_class}'></span>"
+    f"<b>FastRouter status</b><br>{escape(fastrouter_status_text)}</div>",
     unsafe_allow_html=True,
 )
-st.sidebar.caption("ON sends every question to Gemini with Google Search and local RAG. OFF stays offline and can reuse saved local answers. Search still depends on your API key, connection, model access, and quota.")
+st.sidebar.caption("ON sends every question and selected local excerpts to FastRouter Chat Completions and requests live web search. OFF stays offline and can reuse saved local answers. Model access, API key, connection, search quota, and account credits affect online requests.")
 if st.sidebar.button("Reload documents from data", use_container_width=True):
     load_knowledge_base.clear()
     st.rerun()
@@ -212,15 +213,15 @@ except Exception as exc:
     st.stop()
 
 status = kb.status()
-mode_label = ("Local RAG + Gemini online search" if gemini_ready
-              else "Local RAG + online search requested (API unavailable)" if use_gemini_ai
+mode_label = ("Local RAG + FastRouter configured" if fastrouter_ready
+              else "Local RAG + online search requested (API unavailable)" if use_fastrouter_ai
               else "Local RAG only (offline mode)")
 st.sidebar.markdown(f"<div class='status-card'><b>System mode</b><br>{mode_label}</div>", unsafe_allow_html=True)
 st.sidebar.markdown(f"<div class='status-card'><b>Sources loaded</b><br>{status['documents']}</div>", unsafe_allow_html=True)
 st.sidebar.markdown(f"<div class='status-card'><b>Text chunks</b><br>{status['chunks']}</div>", unsafe_allow_html=True)
 saved_answers = AnswerMemory(kb.storage_dir).count(kb.corpus_fingerprint)
 st.sidebar.markdown(f"<div class='status-card'><b>Saved offline answers</b><br>{saved_answers}</div>", unsafe_allow_html=True)
-st.sidebar.caption("Source-checked local answers and official-web-grounded Gemini answers are saved in storage/answer_memory.sqlite3. OFF mode can reuse exact questions and close paraphrases when the local embedding model is available.")
+st.sidebar.caption("Source-checked local answers and FastRouter answers with official AASTMT citations are saved in storage/answer_memory.sqlite3. OFF mode can reuse saved answers and close paraphrases when local matching is available.")
 st.sidebar.markdown(f"<div class='status-card'><b>Embedding model</b><br>{status['embedding_model']}</div>", unsafe_allow_html=True)
 st.sidebar.caption(f"Search index: {status['mode']} · {status['vectors']} vectors")
 if status["missing_sources"]:
@@ -274,10 +275,11 @@ if question:
             with st.spinner("Searching and checking source evidence…"):
                 try:
                     result = run_agent(
-                        clean_question, kb, api_key=api_key or None,
+                        clean_question, kb,
                         model=model, top_k=6, max_search_operations=4,
-                        use_gemini_planner=False, use_gemini_generation=gemini_ready,
-                        allow_online_fallback=use_gemini_ai,
+                        use_gemini_planner=False, use_gemini_generation=False,
+                        allow_online_fallback=use_fastrouter_ai,
+                        fastrouter_api_key=api_key or None,
                     )
                     st.markdown(result["answer"])
                     st.caption(f"Mode: {result['mode']} · Evidence: {result['evidence_status']}")
@@ -285,7 +287,7 @@ if question:
                     _render_sources(result)
                     _render_agent_summary(result)
                     if result.get("error"):
-                        st.warning(f"Online fallback note: {result['error']}")
+                        st.warning(f"FastRouter note: {result['error']}")
                     st.session_state.messages.append({"role": "assistant", "content": result["answer"], "result": result})
                 except ValueError as exc:
                     st.warning(str(exc))
